@@ -20,3 +20,17 @@
                 attendances_path(attended_event_id: @event.id),
                 method: :post %>
 </p>
+
+<h2>Attendees</h2>
+
+<% if @event.attendees.any? %>
+  <ul>
+    <% @event.attendees.each do |attendee| %>
+      <li>
+        <%= attendee.email %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No attendees yet.</p>
+<% end %>
