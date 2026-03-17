@@ -1,0 +1,11 @@
+<h1>All Events</h1>
+
+<ul>
+  <% @events.each do |event| %>
+    <li>
+      <strong><%= event.title %></strong><br>
+      Date: <%= event.date %><br>
+      Location: <%= event.location %>
+    </li>
+  <% end %>
+</ul>
