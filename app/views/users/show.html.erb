@@ -1,0 +1,18 @@
+<h1>User Profile</h1>
+
+<p>
+  <strong>Email:</strong>
+  <%= @user.email %>
+</p>
+
+<h2>Created Events</h2>
+
+<ul>
+  <% @user.created_events.each do |event| %>
+    <li>
+      <strong><%= event.title %></strong><br>
+      Date: <%= event.date %><br>
+      Location: <%= event.location %>
+    </li>
+  <% end %>
+</ul>
