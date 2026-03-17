@@ -3,7 +3,9 @@
 <ul>
   <% @events.each do |event| %>
     <li>
-      <strong><%= event.title %></strong><br>
+      <strong>
+        <%= link_to event.title, event_path(event) %>
+      </strong><br>
       Date: <%= event.date %><br>
       Location: <%= event.location %>
     </li>
