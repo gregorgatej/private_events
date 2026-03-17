@@ -1,24 +1,5 @@
-# README
+# Private Events
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+This is a simple Rails app, demonstrating the power of ActiveRecord’s associations. It represents a site similar to a private Eventbrite which allows users to create events and then manage user signups.
 
-Things you may want to cover:
-
-* Ruby version
-
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+It is built in the context of The Odin Project Ruby on Rails Course: https://www.theodinproject.com/lessons/ruby-on-rails-private-events
