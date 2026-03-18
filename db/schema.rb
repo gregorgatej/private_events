@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_18_053103) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_18_153021) do
   create_table "attendances", force: :cascade do |t|
     t.integer "attended_event_id"
     t.integer "attendee_id"
@@ -18,6 +18,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_18_053103) do
     t.boolean "invited", default: false
     t.datetime "updated_at", null: false
     t.index ["attended_event_id"], name: "index_attendances_on_attended_event_id"
+    t.index ["attendee_id", "attended_event_id"], name: "index_attendances_on_attendee_id_and_attended_event_id", unique: true
     t.index ["attendee_id"], name: "index_attendances_on_attendee_id"
   end
 

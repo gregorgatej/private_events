@@ -17,8 +17,13 @@ class AttendancesController < ApplicationController
       end
     end
 
-    current_user.attendances.create(attended_event: event)
+    # Check if already attending
+    if current_user.attendances.exists?(attended_event: event)
+      redirect_to event_path(event), alert: "You are already attending this event."
+      return
+    end
 
+    current_user.attendances.create(attended_event: event)
     redirect_to event_path(event), notice: "You are now attending this event."
   end
 end
