@@ -1,7 +1,7 @@
 Rails.application.routes.draw do
   get "invitations/create"
   devise_for :users
-  resources :events, only: [ :index, :new, :create, :show ]
+  resources :events
   resources :users, only: [ :show ]
   resources :attendances, only: [ :create ]
   resources :invitations, only: [ :create ]

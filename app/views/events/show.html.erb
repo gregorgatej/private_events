@@ -16,6 +16,14 @@
 </p>
 
 <% if @event.creator == current_user %>
+
+  <%= link_to "Edit", edit_event_path(@event) %>
+
+  <%= button_to "Delete",
+                event_path(@event),
+                method: :delete,
+                data: { confirm: "Are you sure?" } %>
+
   <h3>Invite user</h3>
 
   <%= form_with url: invitations_path do |form| %>
