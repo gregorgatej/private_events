@@ -16,3 +16,19 @@
     </li>
   <% end %>
 </ul>
+
+<h2>Attending Events</h2>
+
+<% if @user.attended_events.any? %>
+  <ul>
+    <% @user.attended_events.each do |event| %>
+      <li>
+        <strong><%= link_to event.title, event_path(event) %></strong><br>
+        Date: <%= event.date %><br>
+        Location: <%= event.location %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>This user is not attending any events.</p>
+<% end %>
