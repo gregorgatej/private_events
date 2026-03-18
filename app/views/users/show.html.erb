@@ -26,6 +26,9 @@
         <strong><%= link_to event.title, event_path(event) %></strong>
         Date: <%= event.date %><br>
         Location: <%= event.location %>
+        <%= button_to "Leave event",
+              attendance_path(@user.attendances.find_by(attended_event: event)),
+              method: :delete %>
       </li>
     <% end %>
   </ul>

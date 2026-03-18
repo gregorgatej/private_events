@@ -3,7 +3,7 @@ Rails.application.routes.draw do
   devise_for :users
   resources :events
   resources :users, only: [ :show ]
-  resources :attendances, only: [ :create ]
+  resources :attendances, only: [ :create, :destroy ]
   resources :invitations, only: [ :create ]
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
