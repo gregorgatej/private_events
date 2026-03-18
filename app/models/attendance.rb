@@ -4,4 +4,6 @@ class Attendance < ApplicationRecord
 
   belongs_to :attended_event,
              class_name: "Event"
+
+  scope :invited, -> { where(invited: true) }
 end

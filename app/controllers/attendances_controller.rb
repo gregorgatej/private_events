@@ -4,6 +4,19 @@ class AttendancesController < ApplicationController
   def create
     event = Event.find(params[:attended_event_id])
 
+    if event.private?
+      invited = Attendance.exists?(
+        attendee: current_user,
+        attended_event: event,
+        invited: true
+      )
+
+      unless invited
+        redirect_to event_path(event), alert: "You are not invited."
+        return
+      end
+    end
+
     current_user.attendances.create(attended_event: event)
 
     redirect_to event_path(event), notice: "You are now attending this event."

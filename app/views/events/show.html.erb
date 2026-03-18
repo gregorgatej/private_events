@@ -15,11 +15,26 @@
   <%= @event.creator.email %>
 </p>
 
-<p>
-  <%= button_to "Attend this event",
-                attendances_path(attended_event_id: @event.id),
-                method: :post %>
-</p>
+<% if @event.creator == current_user %>
+  <h3>Invite user</h3>
+
+  <%= form_with url: invitations_path do |form| %>
+    <%= hidden_field_tag :event_id, @event.id %>
+
+    <%= label_tag :user_id, "User ID" %>
+    <%= text_field_tag :user_id %>
+
+    <%= submit_tag "Invite" %>
+  <% end %>
+<% end %>
+
+<% if !@event.private? || @event.attendances.exists?(attendee: current_user, invited: true) %>
+  <p>
+    <%= button_to "Attend this event",
+                  attendances_path(attended_event_id: @event.id),
+                  method: :post %>
+  </p>
+<% end %>
 
 <h2>Attendees</h2>
 
