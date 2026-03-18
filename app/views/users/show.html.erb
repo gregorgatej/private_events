@@ -17,11 +17,35 @@
   <% end %>
 </ul>
 
-<h2>Attending Events</h2>
+<h2>Upcoming Events</h2>
 
-<% if @user.attended_events.any? %>
+<% upcoming = @user.attended_events.where("date >= ?", Time.current) %>
+
+<% if upcoming.any? %>
   <ul>
-    <% @user.attended_events.each do |event| %>
+    <% upcoming.each do |event| %>
+      <li>
+        <strong><%= link_to event.title, event_path(event) %></strong>
+        Date: <%= event.date %><br>
+        Location: <%= event.location %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <ul>
+    <li>
+      <p>No upcoming events.</p>
+    </li>
+  </ul>
+<% end %>
+
+<h2>Past Events</h2>
+
+<% attended =  @user.attended_events.where("date < ?", Time.current) %>
+
+<% if attended.any? %>
+  <ul>
+    <% attended.each do |event| %>
       <li>
         <strong><%= link_to event.title, event_path(event) %></strong><br>
         Date: <%= event.date %><br>
@@ -30,5 +54,9 @@
     <% end %>
   </ul>
 <% else %>
-  <p>This user is not attending any events.</p>
+  <ul>
+    <li>
+      <p>No past attended events.</p>
+    </li>
+  </ul>
 <% end %>
