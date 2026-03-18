@@ -9,11 +9,6 @@ class Event < ApplicationRecord
            through: :attendances,
            source: :attendee
 
-  def self.past
-    where("date < ?", Time.current)
-  end
-
-  def self.upcoming
-    where("date >= ?", Time.current)
-  end
+  scope :past, -> { where("date < ?", Time.current) }
+  scope :upcoming, -> { where("date >= ?", Time.current) }
 end
