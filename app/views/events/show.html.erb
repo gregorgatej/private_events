@@ -24,6 +24,15 @@
                 method: :delete,
                 data: { confirm: "Are you sure?" } %>
 
+  <p>
+    <strong>Status:</strong>
+    <%= @event.private? ? "Private" : "Public" %>
+  </p>
+
+  <%= button_to "Toggle Visibility",
+                toggle_visibility_event_path(@event),
+                method: :patch %>
+
   <h3>Invite user</h3>
 
   <%= form_with url: invitations_path do |form| %>

@@ -1,6 +1,6 @@
 class EventsController < ApplicationController
   before_action :authenticate_user!, except: [ :index ]
-  before_action :set_event, only: [ :show, :edit, :update, :destroy ]
+  before_action :set_event, only: [ :show, :edit, :update, :destroy, :toggle_visibility ]
   before_action :authorize_creator!, only: [ :edit, :update, :destroy ]
   def index
     @events = Event.all
@@ -40,6 +40,17 @@ class EventsController < ApplicationController
   def destroy
     @event.destroy
     redirect_to events_path, notice: "Event deleted."
+  end
+
+  def toggle_visibility
+    unless @event.creator == current_user
+      redirect_to events_path, alert: "Not authorized."
+      return
+    end
+
+    @event.update(private: !@event.private)
+
+    redirect_to event_path(@event), notice: "Visibility updated."
   end
 
   private
