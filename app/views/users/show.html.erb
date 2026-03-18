@@ -19,11 +19,9 @@
 
 <h2>Upcoming Events</h2>
 
-<% upcoming = @user.attended_events.where("date >= ?", Time.current) %>
-
-<% if upcoming.any? %>
+<% if @upcoming_events.any? %>
   <ul>
-    <% upcoming.each do |event| %>
+    <% @upcoming_events.each do |event| %>
       <li>
         <strong><%= link_to event.title, event_path(event) %></strong>
         Date: <%= event.date %><br>
@@ -41,11 +39,9 @@
 
 <h2>Past Events</h2>
 
-<% attended =  @user.attended_events.where("date < ?", Time.current) %>
-
-<% if attended.any? %>
+<% if @past_events.any? %>
   <ul>
-    <% attended.each do |event| %>
+    <% @past_events.each do |event| %>
       <li>
         <strong><%= link_to event.title, event_path(event) %></strong><br>
         Date: <%= event.date %><br>

@@ -1,7 +1,7 @@
 <h1>Upcoming Events</h1>
 
 <ul>
-  <% Event.upcoming.each do |event| %>
+  <% @upcoming_events.each do |event| %>
     <li>
       <strong><%= link_to event.title, event_path(event) %></strong><br>
       Date: <%= event.date %><br>
@@ -13,7 +13,7 @@
 <h1>Past Events</h1>
 
 <ul>
-  <% Event.past.each do |event| %>
+  <% @past_events.each do |event| %>
     <li>
       <strong><%= link_to event.title, event_path(event) %></strong><br>
       Date: <%= event.date %><br>
