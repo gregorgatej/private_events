@@ -1,11 +1,21 @@
-<h1>All Events</h1>
+<h1>Upcoming Events</h1>
 
 <ul>
-  <% @events.each do |event| %>
+  <% Event.upcoming.each do |event| %>
     <li>
-      <strong>
-        <%= link_to event.title, event_path(event) %>
-      </strong><br>
+      <strong><%= link_to event.title, event_path(event) %></strong><br>
+      Date: <%= event.date %><br>
+      Location: <%= event.location %>
+    </li>
+  <% end %>
+</ul>
+
+<h1>Past Events</h1>
+
+<ul>
+  <% Event.past.each do |event| %>
+    <li>
+      <strong><%= link_to event.title, event_path(event) %></strong><br>
       Date: <%= event.date %><br>
       Location: <%= event.location %>
     </li>

@@ -8,4 +8,12 @@ class Event < ApplicationRecord
   has_many :attendees,
            through: :attendances,
            source: :attendee
+
+  def self.past
+    where("date < ?", Time.current)
+  end
+
+  def self.upcoming
+    where("date >= ?", Time.current)
+  end
 end
